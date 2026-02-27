@@ -1,0 +1,119 @@
+﻿Respuesta
+La busqueda binaria es mas eficiente que la secuencial porque al ordenar los datos debe hacer menos comprobaciones para encontrar lo que se esta buscando.
+
+Link Video
+https://drive.google.com/file/d/1Pmv0p3Rcc9l4oVH1G3teRtnUT-ObBZeN/view?usp=sharing
+
+Funcion posicion <- BSecuencial(arreglo Por Referencia, n Por Copia, valor Por Copia, comparaciones Por Referencia)
+    Definir i Como Entero
+    Definir encontrado Como Logico
+    comparaciones <- 0
+    posicion <- -1
+    i <- 1
+    encontrado <- Falso
+    Mientras i <= n Y encontrado = Falso Hacer
+        comparaciones <- comparaciones + 1
+        Si arreglo[i] = valor Entonces
+            posicion <- i
+            encontrado <- Verdadero
+        FinSi
+        i <- i + 1
+    FinMientras
+FinFuncion
+
+Funcion posicion <- BBinaria(arreglo Por Referencia, n Por Copia, valor Por Copia, comparaciones Por Referencia)
+    Definir izquierda, derecha, medio Como Entero
+    comparaciones <- 0
+    posicion <- -1
+    izquierda <- 1
+    derecha <- n
+    Mientras izquierda <= derecha Hacer
+        medio <- Trunc((izquierda + derecha) / 2)
+        comparaciones <- comparaciones + 1
+		
+        Si arreglo[medio] = valor Entonces
+            posicion <- medio
+            izquierda <- derecha + 1
+        SiNo
+            Si arreglo[medio] < valor Entonces
+                izquierda <- medio + 1
+            SiNo
+                derecha <- medio - 1
+            FinSi
+        FinSi
+    FinMientras
+FinFuncion
+
+Funcion numero <- IntOnly(mensaje Por Copia)
+    Definir numero Como Entero
+    Definir entrada Como Cadena
+    Definir i Como Entero
+    Definir valido Como Logico
+    Definir caracter Como Cadena
+    valido <- Falso
+    Mientras valido = Falso Hacer
+        Escribir mensaje
+        Leer entrada
+        valido <- Verdadero
+        Para i <- 1 Hasta Longitud(entrada) Hacer
+            caracter <- SubCadena(entrada, i, i)
+            Si caracter < "0" O caracter > "9" Entonces
+                valido <- Falso
+            FinSi
+        FinPara
+        Si valido = Verdadero Entonces
+            numero <- ConvertirANumero(entrada)
+        SiNo
+            Escribir "El valor no es un numero entero. Intente de nuevo."
+        FinSi
+    FinMientras
+FinFuncion
+
+SubProceso Ordenar(arreglo Por Referencia, n Por Copia)
+    Definir i, j, aux Como Entero
+    Para i <- 1 Hasta n-1 Hacer
+        Para j <- 1 Hasta n-1 Hacer
+            Si arreglo[j] > arreglo[j+1] Entonces
+                aux <- arreglo[j]
+                arreglo[j] <- arreglo[j+1]
+                arreglo[j+1] <- aux
+            FinSi
+        FinPara
+    FinPara
+FinSubProceso
+
+Algoritmo BusquedaNumeros
+    Definir n, i, valorBuscado Como Entero
+    Definir posSecuencial, posBinaria Como Entero
+    Definir compSecuencial, compBinaria Como Entero
+    Definir datos, datosOrdenados Como Entero
+    n <- IntOnly("Ingrese la cantidad de numeros:")
+    Dimension datos[n]
+    Para i <- 1 Hasta n Hacer
+        datos[i] <- IntOnly("Ingrese un numero:")
+    FinPara
+    valorBuscado <- IntOnly("Numero que desea buscar:")
+    posSecuencial <- BSecuencial(datos, n, valorBuscado, compSecuencial)
+    Dimension datosOrdenados[n]
+    Para i <- 1 Hasta n Hacer
+        datosOrdenados[i] <- datos[i]
+    FinPara
+    Ordenar(datosOrdenados, n)
+    posBinaria <- BBinaria(datosOrdenados, n, valorBuscado, compBinaria)
+    Escribir "Busqueda Secuencial"
+    Si posSecuencial <> -1 Entonces
+        Escribir "Numero en la posicion ", posSecuencial
+    SiNo
+        Escribir "No se encontro el numero"
+    FinSi
+    Escribir "Arreglo ordenado:"
+    Para i <- 1 Hasta n Hacer
+        Escribir datosOrdenados[i]
+    FinPara
+    Escribir "Busqueda Binaria"
+    Si posBinaria <> -1 Entonces
+        Escribir "Numero en la posicion ", posBinaria
+    SiNo
+        Escribir "No se encontro el numero"
+    FinSi
+FinAlgoritmo
